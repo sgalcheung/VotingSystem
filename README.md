@@ -5,7 +5,11 @@
 
 
 ## How to run
-- firs, and import step is run `dotnet libman restore`, this is similar `npm install`
+- Firs, and import step is run `libman restore`, this is similar `npm install`
+  - [see dotnet LibMan CLI](https://learn.microsoft.com/en-us/aspnet/core/client-side/libman/libman-cli?view=aspnetcore-8.0)
+- Second, silent(With full server-side and client-side caching to ensure high performance. No complicated build process and no hassle), ASP.NET Core middleware for bundling and minification of CSS and JavaScript files at runtime.
+  - [Bundle and minify static assets in ASP.NET Core](https://learn.microsoft.com/en-us/aspnet/core/client-side/bundling-and-minification?view=aspnetcore-8.0)
+  - [WebOptimizer](https://github.com/ligershark/WebOptimizer)
 
 ## 业务介绍
 

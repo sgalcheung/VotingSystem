@@ -43,6 +43,48 @@ namespace VotingSystem
             services.AddControllersWithViews();
             services.AddRazorPages();
 
+            // if (env)
+            // {
+            //     services.AddWebOptimizer(minifyJavaScript:false,minifyCss:false);
+            // }
+            // else
+            // {
+            //     services.AddWebOptimizer();
+            // }
+
+            string[] bundleCssFiles = {
+                "wwwroot/lib/bootstrap/dist/css/bootstrap.css",
+                "wwwroot/lib/font-awesome/css/all.css",
+                "wwwroot/lib/jquery-datetimepicker/jquery.datetimepicker.css",
+                "wwwroot/css/site.css"
+            };
+
+            string[] minifyJsFiles = {
+                "wwwroot/lib/jquery/jquery.js",
+                "wwwroot/lib/jquery-datetimepicker/jquery.datetimepicker.full.js",
+                "wwwroot/lib/bootstrap/dist/js/bootstrap.js",
+                "wwwroot/lib/clipboard/dist/clipboard.js",
+                "wwwroot/js/site.js"
+            };
+            services.AddWebOptimizer(pipeline =>
+            {
+                pipeline.AddCssBundle("/css/all.css", bundleCssFiles)
+                    .UseContentRoot();
+
+                pipeline.AddCssBundle("/css/bootstrap.css", "wwwroot/lib/bootstrap/dist/css/bootstrap.css")
+                    .UseContentRoot();
+                pipeline.AddCssBundle("/css/font-awesome.css", "wwwroot/lib/font-awesome/css/all.css")
+                    .UseContentRoot();
+                pipeline.AddCssBundle("/css/jquery.datetimepicker.css", "wwwroot/lib/jquery-datetimepicker/jquery.datetimepicker.css")
+                    .UseContentRoot();
+                pipeline.MinifyCssFiles("/css/site.css");
+
+                pipeline.AddJavaScriptBundle("/js/vendor.js", minifyJsFiles)
+                    .UseContentRoot();
+
+                pipeline.MinifyJsFiles("/js/site.js");
+            });
+
             services.Configure<ForwardedHeadersOptions>(options =>
             {
                 options.ForwardedHeaders = ForwardedHeaders.XForwardedFor | ForwardedHeaders.XForwardedProto;
@@ -79,6 +121,9 @@ namespace VotingSystem
                 // The default HSTS value is 30 days. You may want to change this for production scenarios, see https://aka.ms/aspnetcore-hsts.
                 //app.UseHsts();
             }
+
+            app.UseWebOptimizer();
+
             //app.UseHttpsRedirection();
             app.Use((context, next) =>
             {

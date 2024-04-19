@@ -20,7 +20,7 @@ namespace VotingSystem.Controllers
         private readonly IAuthorizationService _authorizationService;
 
         public VoteController(
-            ILogger<HomeController> logger, 
+            ILogger<HomeController> logger,
             VoteService voteService,
             UserManager<IdentityUser> userManager,
             IAuthorizationService authorizationService)
@@ -200,12 +200,10 @@ namespace VotingSystem.Controllers
         {
             QRCodeGenerator qrGenerator = new QRCodeGenerator();
             QRCodeData qrCodeData = qrGenerator.CreateQrCode(plainText, QRCodeGenerator.ECCLevel.Q);
-            QRCode qrCode = new QRCode(qrCodeData);
-            Bitmap qrCodeImage = qrCode.GetGraphic(20);
-            MemoryStream ms = new MemoryStream();
-            qrCodeImage.Save(ms, System.Drawing.Imaging.ImageFormat.Jpeg);
+            var qrCode = new PngByteQRCode(qrCodeData);
+            byte[] qrCodeImage = qrCode.GetGraphic(20);
 
-            return File(ms.ToArray(), "image/jpeg");
+            return File(qrCodeImage, "image/jpeg");
         }
 
         [HttpPost]
