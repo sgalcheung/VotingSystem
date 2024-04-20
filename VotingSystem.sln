@@ -12,6 +12,7 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Docs", "Docs", "{ED456524-2
 		docs\类图.vsdx = docs\类图.vsdx
 		docs\需求文档.docx = docs\需求文档.docx
 		docs\顺序图.vsdx = docs\顺序图.vsdx
+		ScaffoldingReadMe.txt = ScaffoldingReadMe.txt
 	EndProjectSection
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Solution Items", "Solution Items", "{CEE9954C-A2E6-44BC-B0A4-DA5E4F6386A5}"
